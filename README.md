@@ -1,3 +1,5 @@
+![Soula](assets/Solar3.png)
+
 # Soula · AI Hedge Fund
 
 Soula: an open-source, AI-native, multi-strategy hedge fund research project. Walk-forward strategies, strict risk limits, and a pre-registered test of whether AI adds value. Not investment advice.
@@ -5,6 +7,12 @@ Soula: an open-source, AI-native, multi-strategy hedge fund research project. Wa
 *Team Omega v2.2 research package. By Sunny. Principles: integrity, transparency, love.*
 
 Soula is an open-source AI hedge fund research project. Team Omega's strategy is a weekly, rules-based, long-only rotation across 12 liquid ETFs and Bitcoin, with an optional trend-gated 3x Nasdaq-100 sleeve. **All results are hypothetical backtests. Nothing here is investment advice.**
+
+## Team
+
+Team Omega's eight roles and what each one does:
+
+![Soula organization chart](assets/Soula%20organization%20chart%20with%20updated%20logo.png)
 
 ## What v2.1 adds for reviewers
 
