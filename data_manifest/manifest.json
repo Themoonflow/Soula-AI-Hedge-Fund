@@ -1,0 +1,410 @@
+{
+ "version": "2026-12-20-v1",
+ "retrieved_utc": "2026-12-20T01:19Z",
+ "note": "Raw files are not redistributed (Yahoo terms). Re-download with scripts/fetch.py; Yahoo revises adjusted prices, so checksums identify the exact vintage.",
+ "files": [
+  {
+   "file": "BTC-USD.csv",
+   "sha256": "791742a6a4595133378f76ef67abef7f20c5176a4c334751a6c2a6d1de5f3078",
+   "rows": 4477,
+   "first": "2014-09-17",
+   "last": "2026-12-20",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "DBC.csv",
+   "sha256": "c4171cb98eae67e4e3e8ed42c3fdd75910299d9b9218e027f3797f88a64c0f8c",
+   "rows": 5251,
+   "first": "2006-02-06",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "EEM.csv",
+   "sha256": "c0f2cb08247c899f6d7afea150d9862cdc276b086d6fe1ea58c21e15fb8b0206",
+   "rows": 5960,
+   "first": "2003-04-14",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "EFA.csv",
+   "sha256": "cfecc1cd7e31794dfb171480631ee351a168aca75094d1a65629d123719172c7",
+   "rows": 6366,
+   "first": "2001-08-27",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "ETH-USD.csv",
+   "sha256": "572f50e39126440cdfad0560eadc8770afe17289c813e5318a99dde4f3b77c70",
+   "rows": 3328,
+   "first": "2017-11-09",
+   "last": "2026-12-20",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "GC=F.csv",
+   "sha256": "8b26b1ee68fb951ce47800722562c8fcaae51db35ae6decb8d9f06d0aa194a95",
+   "rows": 6602,
+   "first": "2000-08-30",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "GLD.csv",
+   "sha256": "02153e64e3fffb17d81af821238de213cf0b1cf245a481391c5a3a3633625dcf",
+   "rows": 5556,
+   "first": "2004-11-18",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "IEF.csv",
+   "sha256": "5cf8df49a6f237b6843a4fa4febea92a0c3e774c75607d78d3f8a128e73585d4",
+   "rows": 6138,
+   "first": "2002-07-30",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "IWM.csv",
+   "sha256": "267e8584f916b88045d35575629531d9cd220d265a38d500c5ea8a451f891f53",
+   "rows": 6681,
+   "first": "2000-05-26",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "PSQ.csv",
+   "sha256": "d2a6ee0f3322680a28ef5c1078f2d63400c2c0cb1d4ae4641af1d6195add6803",
+   "rows": 5157,
+   "first": "2006-06-21",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "QQQ.csv",
+   "sha256": "70dba3e0faa2e1a82b8f3e61c7d7a5de75cc9c0d9c1f7eec18cab2cc5bca43aa",
+   "rows": 6989,
+   "first": "1999-03-10",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "SH.csv",
+   "sha256": "7e25ca455b09037b21395f1d612eef7397afe9568a8830574a0af206db78fa6e",
+   "rows": 5157,
+   "first": "2006-06-21",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "SHY.csv",
+   "sha256": "2cdac2f20e8c681f38a35321e5a936a3bcf17ed295679bf67f93986a92cc0b9e",
+   "rows": 6138,
+   "first": "2002-07-30",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "SMH.csv",
+   "sha256": "65d9de23b3d4748af094592f0af5073d415ff6f176d38c9a16dd5338be99f6c5",
+   "rows": 6676,
+   "first": "2000-06-05",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "SOXX.csv",
+   "sha256": "26ee93c4657b818f8d84fe80fe4a2c0f534e367cd4bf7e8793df8a6af19c9ce6",
+   "rows": 6397,
+   "first": "2001-07-13",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "SPY.csv",
+   "sha256": "dfc3de24a8ff2dfcbc29dfd37e5b9e12a236d28d740963ee30ab667ba3d0edc1",
+   "rows": 8531,
+   "first": "1993-01-29",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "SQQQ.csv",
+   "sha256": "12bbe1ebfe2741a8be77c32489bde85d7afd2ffd2453c4e0fb8a2ccda29d4ba3",
+   "rows": 4240,
+   "first": "2010-02-11",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "TLT.csv",
+   "sha256": "1fbd6305b3e29c52cc373a8bf70a90c5f6942d6394c179ebb90f5f75d8f55bf8",
+   "rows": 6138,
+   "first": "2002-07-30",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "TQQQ.csv",
+   "sha256": "2cd07c267c91f514de3993db7ad5cc3a718c1a48f55babf40c3bd853dd832d34",
+   "rows": 4240,
+   "first": "2010-02-11",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "UPRO.csv",
+   "sha256": "22d3c47dd8f10f9769c2b3071a70c8edc60f3f6189ae55be5720f68c59366856",
+   "rows": 4399,
+   "first": "2009-06-25",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "UUP.csv",
+   "sha256": "f1c6a7982b8f3c2c5fd92a2963491c013c0969609eae3254187ef6285fc4d17a",
+   "rows": 4984,
+   "first": "2007-03-01",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "XLE.csv",
+   "sha256": "36bd321ca041ac9a0598a5d30c0fa3177436577db6801e2ff1b06f8afb534f4a",
+   "rows": 7041,
+   "first": "1998-12-22",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "XLK.csv",
+   "sha256": "4002f685f3b9f1c1d21b90f2f6fd4d3e1a3ffd62dc597826dc7dbfe483c2f0de",
+   "rows": 7041,
+   "first": "1998-12-22",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "XLU.csv",
+   "sha256": "793dfff1b2f4d163f450ac944f6c0425b631ff3c88088485f83f294ce1612b53",
+   "rows": 7041,
+   "first": "1998-12-22",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "_FVX.csv",
+   "sha256": "c885676ac50db68dcf8d7ca7e121aee95cc94e1e4b270bfbdbe1004d635a2841",
+   "rows": 14262,
+   "first": "1970-01-02",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "_GSPC.csv",
+   "sha256": "939dc0ef4f9fc623293567d2509d5463360dd7f05da0761ff02683a04c19997f",
+   "rows": 14364,
+   "first": "1970-01-02",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "_IRX.csv",
+   "sha256": "65aef0c2fbcdfe19c430af92512aaef1071121f84f9876b433bd0afc5f74b125",
+   "rows": 14262,
+   "first": "1970-01-02",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "_NDX.csv",
+   "sha256": "9225087c3b86749a905306e23f4bc100f1f1815c8fca2e78b91e648c4cdf013c",
+   "rows": 10385,
+   "first": "1985-10-01",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "_TNX.csv",
+   "sha256": "0aabdb58ad79b36ac3fce2d3e14f7483ad04ba55cb410167c16083892cb0f6e8",
+   "rows": 14262,
+   "first": "1970-01-02",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "_TYX.csv",
+   "sha256": "f160e1574dba4ea453450c18a98e14739be2117bf75acec13fe6e727d37db0ed",
+   "rows": 12488,
+   "first": "1977-02-15",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "_VIX.csv",
+   "sha256": "3ce4988de8b640a6460e3aecf9823592bbceff733d798ed801885e78fd3abdf2",
+   "rows": 9313,
+   "first": "1990-01-02",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+ledger/
+data/
+data_live/
+ledger_signals.csv
+broker_positions.csv
+__pycache__/

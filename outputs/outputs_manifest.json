@@ -1,0 +1,13 @@
+{
+ "calendar_year_returns.csv": "57c86038627966d6b22711af5ce2660ddae50c666c622be0cf569f786b87f929",
+ "core_fixed_daily_valuations.csv": "cef349cd779502781692d80aec4fd4eb1a69515b4d3b77ffb723abf633815a1a",
+ "core_fixed_daily_weights.csv": "5a0ffcf116b0e2cb569f6a607120fc9659986b9bcc8db28e429165e309e264dc",
+ "core_fixed_risk_events.csv": "f25a65d6866930c7dcf68f53e1cc51e899a7791564deb032f246e9a52054d4c5",
+ "core_fixed_transactions.csv": "95693fa42f608b0f1c0050b17d042fc36eed228cd18896b091add5974b85990a",
+ "summary.json": "8bc3f814f6c1c93500ae4d0bbc56134a8a12c390452bfe1e0e25b20c1b10d077",
+ "walkforward_daily_valuations.csv": "efc9fffa74654be193768d21fb9499f9262f2146dbda506580a78e2b353425d5",
+ "walkforward_daily_weights.csv": "f42878390c00f467342547967d54f9f8add51246ae2ad8d2375b49f4f38926a3",
+ "walkforward_risk_events.csv": "b1e96e8fd0bcbfb2b177dc086447ab3c063507f2d5fad7e4291fc368133614e4",
+ "walkforward_transactions.csv": "6c6b2be57db3a2b3f1f5c518890973db87497c6858f7f58fd7c35c4379eb7b9b",
+ "wf_parameter_selections.csv": "835e198387122c8d89877ea68331e8900d53dbc5290887809bc0bb5234888541"
+}

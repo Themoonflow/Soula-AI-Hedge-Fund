@@ -1,0 +1,17 @@
+{
+ "name": "Omega Core fixed settings (v1/v2)",
+ "params": {
+  "sma": 200,
+  "lb": 126,
+  "k": 2,
+  "a_lev": 0.3,
+  "vt": 0.4,
+  "short": 0.0,
+  "gov": false,
+  "btc_cap": 0.3
+ },
+ "band": 0.1,
+ "year_open_value": 10000,
+ "peak_value": 10000,
+ "account": "robinhood-agentic-soula"
+}

@@ -1,0 +1,4 @@
+{"name": "walk-forward selection for 2027 (decided with data through 2026-12-18)",
+ "params": {"sma": 150, "lb": "blend", "k": 3, "a_lev": 0.0, "vt": 0.4, "short": 0.0, "gov": false, "btc_cap": 0.3},
+ "account": "robinhood-agentic-soula",
+ "band": 0.10, "year_open_value": 10000, "peak_value": 10000}
