@@ -63,7 +63,7 @@ Alert at 15% below the running peak (logged, trading continues; no panic selling
 
 ## License
 
-Not chosen yet. Until a licence file is added, all rights are reserved by the author.
+Apache-2.0. All rights are reserved by the author.
 
 ## Disclaimer
 
