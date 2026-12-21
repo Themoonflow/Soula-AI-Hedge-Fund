@@ -3,7 +3,7 @@
 </p>
 
 <h1 align="center">Soula · AI Hedge Fund</h1>
-<p align="center"><b>Omega 3</b> · systematic multi-asset rotation · independent risk guardian · AI research desk · validated walk-forward</p>
+<p align="center"><b>Omega 3</b> · Agentic AI Hedge fund cross-functional team · multi-asset · rotation systematic multi-asset rotation · independent risk guardian · AI research desk · validated walk-forward</p>
 <p align="center"><i>By Sunny. Principles: integrity, transparency, love.</i></p>
 
 <p align="center">
