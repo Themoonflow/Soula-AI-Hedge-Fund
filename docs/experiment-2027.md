@@ -22,4 +22,4 @@ Rules fixed in advance:
 3. Every AI view and its cost is logged (`ai/views.csv`) and scored (`ai/scorecard.py`), including analysts that lose.
 4. Reports at 30, 90, 180 and 365 days, after trading costs, data costs and AI inference costs, including the losing ones.
 5. Success for D is a positive net dollar effect versus C after AI costs at 365 days. With one year and one account this is weak evidence either way, and the report will say so.
-6. The live account trades F (Omega 3), the owner's decision of Dec 21, 2026 ("switch now", made before the first orders). C (v2.2 settings on the corrected engine, `live_config_v22.json`) runs on paper as the control.
+6. The live account trades F (Omega 3), the owner's decision of Dec 21, 2026. The first live orders (Mon Dec 21) were the v2.2 three-fund ticket (XLU, DBC, XLE), by the owner's choice; Omega 3 rebalances from those holdings at the next weekly decision (Dec 24 close). C (v2.2 settings on the corrected engine, `live_config_v22.json`) runs on paper as the control.

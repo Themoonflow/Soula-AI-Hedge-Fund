@@ -11,7 +11,7 @@
   "btc_cap": 0.3
  },
  "risk_limits": "omega3",
- "status": "LIVE from Mon Dec 21, 2026 (owner decision Dec 21, 2026, 04:12 UTC: 'switch now'). Also valued as paper arm F.",
+ "status": "LIVE from the first weekly decision after Dec 21, 2026 (Thursday Dec 24 close, holiday week). Owner decisions Dec 21, 2026: switch to Omega 3, but buy the original v2.2 three-fund ticket on Mon Dec 21 (XLU, DBC, XLE) and let Omega 3 rebalance from those holdings the next week. Also valued as paper arm F.",
  "account": "robinhood-agentic-soula",
  "band": 0.1,
  "year_open_value": 10000,

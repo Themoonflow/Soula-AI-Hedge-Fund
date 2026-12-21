@@ -10,7 +10,7 @@ Omega 3 keeps Soula's quantitative strategy and adds the best idea from each of 
 | [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund) (virattt, MIT) | Multi-agent decisions | A risk engine that can only shrink positions, a kill switch, a hash-chained ledger, and analyst scorecards | `omega/risk.py`, `omega/control.py`, `ai/` |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (HKUDS, MIT) | Research, backtesting and validation | Deflated Sharpe for the number of variants searched, block-bootstrap confidence intervals, and a train → select → freeze → test holdout | `omega/validate.py` |
 
-**Omega 3 is live.** On Dec 21, 2026, before the first orders, the owner switched the live account to Omega 3 (`live_config.json`, same settings as `live_config_omega3.json`). The v2.2 settings continue on paper as the control, arm C (`live_config_v22.json`).
+**Omega 3 is live.** On Dec 21, 2026 the owner switched the live account to Omega 3. The first orders that day were the v2.2 three-fund ticket; Omega 3 rebalances from those holdings at the next weekly decision (`live_config.json`, same settings as `live_config_omega3.json`). The v2.2 settings continue on paper as the control, arm C (`live_config_v22.json`).
 
 ## 1. The outside review's findings, checked against the code
 
@@ -23,7 +23,7 @@ Omega 3 keeps Soula's quantitative strategy and adds the best idea from each of 
 | 18 of 86 rebalances since 2023 ended above 50% in one asset | **Confirmed.** Omega 3 caps every asset at 50%. |
 | "Sunny wanted to stop adding risk at 15%" | **Not the recorded decision.** The rule is an alert at 15% with no early selling. Live rules are the owner's call. |
 
-None of these fixes changed the v2.2 orders for Dec 21, 2026 (XLU, DBC, XLE); the switch to Omega 3 did (DBC, XLE, cash).
+None of these fixes changed the v2.2 orders for Dec 21, 2026 (XLU, DBC, XLE); the first Omega 3 rebalance (Dec 24 decision) will sell XLU and add to DBC and XLE, keeping some cash.
 
 ## 2. The Omega 3 pipeline
 

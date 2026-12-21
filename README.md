@@ -41,7 +41,7 @@
 | **Parameter governance** | Walk-forward: each year's settings chosen only from prior data, out of 320 variants |
 | **Risk overlay** | Market-regime timing layer, 50% per-asset cap, 30% portfolio-volatility cap, 30% TQQQ cap, 40% maximum-loss floor |
 | **Mandate** | Protect capital first; target equity-like returns with roughly half the drawdown of the index |
-| **Live status** | **Omega 3 is live** in a dedicated Robinhood Agentic account ($10,000, first orders Mon Dec 21, 2026; owner decision Dec 21). The v2.2 rules continue on paper as the control (arm C) of the [2027 experiment](docs/experiment-2027.md). |
+| **Live status** | **Omega 3 is live** in a dedicated Robinhood Agentic account ($10,000; opened Mon Dec 21, 2026 with the v2.2 three-fund ticket by owner choice, Omega 3 rebalances from the next weekly decision). The v2.2 rules continue on paper as the control (arm C) of the [2027 experiment](docs/experiment-2027.md). |
 
 **What is new in Omega 3.** Soula studied the three leading open-source AI-fund projects and adopted the best of each, while keeping its own rules as the control:
 
