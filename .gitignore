@@ -4,3 +4,4 @@ data_live/
 ledger_signals.csv
 broker_positions.csv
 __pycache__/
+paper_omega4/
