@@ -68,7 +68,7 @@ Omega 3 Core stress tests: double costs 13.4%, triple costs 12.8%, no Bitcoin 11
 
 With the engine corrected, the same pre-set selection rule now picks the **drawdown governor ON** for 2027 (150-day trend, blend momentum, top 3, no leverage, governor on). v2.2 picked it off. Under both the corrected v2.2 and Omega 3 limits the pick is the same. While the account is less than 15% below its peak, the governor changes nothing; below -15% it halves the risky book until the drawdown recovers above -8%.
 
-**Live trading is unchanged by this release.** `live_config.json` still holds the v2.2 settings the owner approved. `live_config_omega3.json` holds the Omega 3 proposal and is marked PROPOSED. Switching is the owner's decision, made before the 2027 experiment starts so that the test stays pre-registered.
+**Owner decision, Dec 21, 2026: the live account stays on the v2.2 settings in 2027** (`live_config.json`: governor off, no new caps, alert-only at 15%), on the corrected engine. Omega 3 (`live_config_omega3.json`) runs on paper as arm F. The choice was made before 2027 starts, so the experiment stays pre-registered.
 
 ## 6. Reproduce
 

@@ -22,4 +22,4 @@ Rules fixed in advance:
 3. Every AI view and its cost is logged (`ai/views.csv`) and scored (`ai/scorecard.py`), including analysts that lose.
 4. Reports at 30, 90, 180 and 365 days, after trading costs, data costs and AI inference costs, including the losing ones.
 5. Success for D is a positive net dollar effect versus C after AI costs at 365 days. With one year and one account this is weak evidence either way, and the report will say so.
-6. The live account trades whichever of C or F the owner approves before Jan 1, 2027. The other runs on paper.
+6. The live account trades C (v2.2 settings on the corrected engine), the owner's decision of Dec 21, 2026. F (Omega 3) runs on paper.
