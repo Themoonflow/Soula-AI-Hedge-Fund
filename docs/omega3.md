@@ -10,7 +10,7 @@ Omega 3 keeps Soula's quantitative strategy and adds the best idea from each of 
 | [AI Hedge Fund](https://github.com/virattt/ai-hedge-fund) (virattt, MIT) | Multi-agent decisions | A risk engine that can only shrink positions, a kill switch, a hash-chained ledger, and analyst scorecards | `omega/risk.py`, `omega/control.py`, `ai/` |
 | [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) (HKUDS, MIT) | Research, backtesting and validation | Deflated Sharpe for the number of variants searched, block-bootstrap confidence intervals, and a train → select → freeze → test holdout | `omega/validate.py` |
 
-**The live account is not affected.** On Dec 21, 2026 the owner chose to keep the v2.2 settings live in 2027 (`live_config.json`). The live account runs on the corrected engine. Omega 3 runs on paper as arm F (`live_config_omega3.json`).
+**Omega 3 is live.** On Dec 21, 2026, before the first orders, the owner switched the live account to Omega 3 (`live_config.json`, same settings as `live_config_omega3.json`). The v2.2 settings continue on paper as the control, arm C (`live_config_v22.json`).
 
 ## 1. The outside review's findings, checked against the code
 
@@ -23,7 +23,7 @@ Omega 3 keeps Soula's quantitative strategy and adds the best idea from each of 
 | 18 of 86 rebalances since 2023 ended above 50% in one asset | **Confirmed.** Omega 3 caps every asset at 50%. |
 | "Sunny wanted to stop adding risk at 15%" | **Not the recorded decision.** The rule is an alert at 15% with no early selling. Live rules are the owner's call. |
 
-None of these changed the first live orders on Dec 21, 2026 (XLU, DBC, XLE).
+None of these fixes changed the v2.2 orders for Dec 21, 2026 (XLU, DBC, XLE); the switch to Omega 3 did (DBC, XLE, cash).
 
 ## 2. The Omega 3 pipeline
 
@@ -43,14 +43,14 @@ Same data (Yahoo vintage 2026-12-21-v1), costs and execution for every row.
 | | CAGR | Sharpe | Worst drop | Calmar | 2023 to 2025 a year | $10k, Jan 2023 to Dec 18, 2026 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | v2.2 as published (three bugs) | 14.91% | 0.78 | -40.8% | 0.37 | | |
-| **Corrected v2.2 (live rules)** | 14.58% | 0.77 | -41.3% | 0.35 | 15.9% | $16,054 |
+| **Corrected v2.2 (control)** | 14.58% | 0.77 | -41.3% | 0.35 | 15.9% | $16,054 |
 | Omega 3 draft (risk engine only) | 13.22% | 0.74 | -30.4% | 0.43 | 12.8% | $14,830 |
 | **Omega 3** (risk engine + regime) | 14.00% | 0.76 | **-22.4%** | **0.62** | **27.8%** | **$20,356** |
 | SPY | 10.53% | 0.54 | -55.2% | 0.19 | 22.9% | $20,006 |
 | QQQ | 14.47% | 0.65 | -53.4% | 0.27 | 32.9% | $26,005 |
 
 What this says:
-- **Omega 3 nearly halves the worst drop** compared with the live rules (-22% against -41%), for about 0.6 points a year less return. Its Calmar ratio (return per unit of worst drop) is the best of any row.
+- **Omega 3 nearly halves the worst drop** compared with the v2.2 rules (-22% against -41%), for about 0.6 points a year less return. Its Calmar ratio (return per unit of worst drop) is the best of any row.
 - Since 2018 the timing layer has made the walk-forward rule choose a 30% leveraged Nasdaq sleeve (TQQQ), and that sleeve drove 2023 to 2025. **Omega 3 is more sensitive to costs:** at double costs it falls to 11.2% (Core settings), and without Bitcoin to 10.0%.
 - Omega 3 trades more often: 11.5 times a year against 10.8, and 127 rebalances since 2023 against 86.
 
@@ -76,7 +76,7 @@ Only FinRL-X publishes a long performance record, so it is the only one that can
 | FinRL-X Rolling Strategy (published) | 25.9% | 0.93 | -39.0% | 0.66 |
 | FinRL-X Adaptive Rotation (published) | 22.3% | 1.10 | -21.5% | 1.04 |
 | **Soula Omega 3** | 15.4% | 0.69 | -22.4% | 0.69 |
-| Soula corrected v2.2 (live) | 11.6% | 0.56 | -41.3% | 0.28 |
+| Soula corrected v2.2 (control) | 11.6% | 0.56 | -41.3% | 0.28 |
 | SPY: FinRL-X's data / ours | 14.1% / 14.4% | 0.72 / 0.66 | -33.7% / -33.7% | 0.42 / 0.43 |
 | QQQ: FinRL-X's data / ours | 19.6% / 20.1% | 0.81 / 0.77 | -35.1% / -35.1% | 0.56 / 0.57 |
 
@@ -90,7 +90,7 @@ Our SPY and QQQ figures match FinRL-X's within half a point, so the windows are 
 
 ## 6. What happens next
 
-- The live account stays on corrected v2.2 (arm C), the owner's decision.
+- The live account trades Omega 3 from Dec 21, 2026 (owner's decision); corrected v2.2 is the paper control (arm C).
 - Omega 3 runs on paper as arm F from Dec 21, 2026, valued every week beside SPY, QQQ, corrected v2.2 and Core (`scripts/weekly.py`). Its fast risk-off rule needs a daily check, which the weekly routine does not do. The paper arm's simulator applies it daily.
 - After 2027 the same validation suite runs on the forward record. That forward record is the evidence that counts.
 

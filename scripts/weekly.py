@@ -57,8 +57,9 @@ def paper_arms(data, cfg, start):
     for n, t in [('A_SPY', 'SPY'), ('B_QQQ', 'QQQ')]:
         r = P['R'][t].loc[start:].fillna(0); out[n] = round(cap * float((1 + r).prod()), 2)
     o3 = json.loads((ROOT / 'live_config_omega3.json').read_text())
+    v22 = json.loads((ROOT / 'live_config_v22.json').read_text())
     vix = pd.read_csv(Path(data) / '_VIX.csv', index_col=0, parse_dates=True)['close']; reg = regime_caps(P, vix)
-    for n, p, lim, rg in [('C_rules_corrected', cfg['params'], LIMITS_V2, False), ('F_omega3', o3['params'], LIMITS3, o3.get('regime', False)),
+    for n, p, lim, rg in [('C_rules_corrected', v22['params'], LIMITS_V2, False), ('F_omega3', o3['params'], LIMITS3, o3.get('regime', False)),
                           ('core_fixed', CORE, LIMITS_V2, False)]:
         W = signals(P, p); W = apply_regime(W, reg[0]) if rg else W
         W, _ = apply_limits(W, P, lim, ALLOWED)

@@ -1,4 +1,20 @@
-{"name": "walk-forward selection for 2027 (decided with data through 2026-12-18)",
- "params": {"sma": 150, "lb": "blend", "k": 3, "a_lev": 0.0, "vt": 0.4, "short": 0.0, "gov": false, "btc_cap": 0.3},
+{
+ "name": "Omega 3 LIVE: corrected engine + risk engine + regime overlay, walk-forward selection with data through 2026-12-18",
+ "params": {
+  "sma": 200,
+  "lb": "blend",
+  "k": 2,
+  "a_lev": 0.3,
+  "vt": 0.6,
+  "short": 0.0,
+  "gov": false,
+  "btc_cap": 0.3
+ },
+ "risk_limits": "omega3",
+ "status": "LIVE from Mon Dec 21, 2026 (owner decision Dec 21, 2026, 04:12 UTC: 'switch now'). Also valued as paper arm F.",
  "account": "robinhood-agentic-soula",
- "band": 0.10, "year_open_value": 10000, "peak_value": 10000}
+ "band": 0.1,
+ "year_open_value": 10000,
+ "peak_value": 10000,
+ "regime": true
+}

@@ -41,7 +41,7 @@
 | **Parameter governance** | Walk-forward: each year's settings chosen only from prior data, out of 320 variants |
 | **Risk overlay** | Market-regime timing layer, 50% per-asset cap, 30% portfolio-volatility cap, 30% TQQQ cap, 40% maximum-loss floor |
 | **Mandate** | Protect capital first; target equity-like returns with roughly half the drawdown of the index |
-| **Live status** | Live account (Robinhood Agentic, $10,000, from Dec 21, 2026) runs the **v2.2 rules on the corrected engine**. Omega 3 runs alongside as paper arm F of the [2027 experiment](docs/experiment-2027.md). The owner decides any switch. |
+| **Live status** | **Omega 3 is live** in a dedicated Robinhood Agentic account ($10,000, first orders Mon Dec 21, 2026; owner decision Dec 21). The v2.2 rules continue on paper as the control (arm C) of the [2027 experiment](docs/experiment-2027.md). |
 
 **What is new in Omega 3.** Soula studied the three leading open-source AI-fund projects and adopted the best of each, while keeping its own rules as the control:
 
@@ -163,7 +163,7 @@ flowchart TB
     class A1 warn;
 ```
 
-| Limit | Omega 3 (paper arm F) | v2.2 (live) |
+| Limit | Omega 3 (live) | v2.2 (paper control, arm C) |
 | --- | ---: | ---: |
 | Max single asset | 50% | none |
 | Portfolio volatility cap | 30% | none |
@@ -189,7 +189,7 @@ All figures: walk-forward, Jan 2, 2004 to Dec 18, 2026, after per-asset spread a
 | Walk-forward 2004 to Dec 18, 2026 | CAGR | Sharpe | Worst drawdown | Calmar | $10k became |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | **Omega 3** | **14.00%** | 0.76 | **-22.4%** | **0.62** | $201k |
-| Corrected v2.2 (live rules) | 14.58% | 0.77 | -41.3% | 0.35 | $226k |
+| Corrected v2.2 (control) | 14.58% | 0.77 | -41.3% | 0.35 | $226k |
 | v2.2 as published (before fixes) | 14.91% | 0.78 | -40.8% | 0.37 | |
 | QQQ (buy and hold) | 14.47% | 0.65 | -53.4% | 0.27 | $221k |
 | SPY (buy and hold) | 10.53% | 0.54 | -55.2% | 0.19 | $99k |
@@ -272,12 +272,12 @@ sequenceDiagram
 
 ```
 python3 scripts/weekly.py --fetch --data data_live --broker broker_positions.csv [--ai ai/decisions.csv]
-python3 -m omega.live --fetch --data data_live --holdings holdings.csv --config live_config.json          # ticket only
-python3 -m omega.live --fetch --data data_live --holdings holdings.csv --config live_config_omega3.json   # Omega 3 paper ticket
+python3 -m omega.live --fetch --data data_live --holdings holdings.csv --config live_config.json       # live Omega 3 ticket only
+python3 -m omega.live --fetch --data data_live --holdings holdings.csv --config live_config_v22.json   # v2.2 control ticket
 python3 -m omega.control halt "reason" | resume | verify | status
 ```
 
-**2027 experiment arms** (all from $10,000 on Dec 21, 2026): A SPY · B QQQ · C corrected rules (**live**) · D rules + AI exclusions · E external AI fund · F Omega 3. Details: [`docs/experiment-2027.md`](docs/experiment-2027.md). `ledger/` holds private account data and is never published.
+**2027 experiment arms** (all from $10,000 on Dec 21, 2026): A SPY · B QQQ · C corrected v2.2 rules (control) · D rules + AI exclusions · E external AI fund · F Omega 3 (**live**). Details: [`docs/experiment-2027.md`](docs/experiment-2027.md). `ledger/` holds private account data and is never published.
 
 ---
 
@@ -315,8 +315,9 @@ outputs/    every backtest book, summary.json, manifests
 docs/       omega3.md · experiment-2027.md
 tests/      test_core.py
 assets/     logo, team chart, performance charts
-live_config.json          live account (v2.2 rules)
-live_config_omega3.json   Omega 3 paper arm F
+live_config.json          live account (Omega 3)
+live_config_omega3.json   Omega 3 arm F (same settings)
+live_config_v22.json      v2.2 control, arm C
 ```
 
 ---

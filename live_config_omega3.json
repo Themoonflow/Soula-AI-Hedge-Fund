@@ -1,5 +1,5 @@
 {
- "name": "Omega 3 (paper arm F): corrected engine + risk engine + regime overlay, walk-forward selection with data through 2026-12-18",
+ "name": "Omega 3 LIVE: corrected engine + risk engine + regime overlay, walk-forward selection with data through 2026-12-18",
  "params": {
   "sma": 200,
   "lb": "blend",
@@ -11,7 +11,7 @@
   "btc_cap": 0.3
  },
  "risk_limits": "omega3",
- "status": "PAPER ARM F. Not live: the owner chose to keep v2.2 settings for the live account in 2027 (Dec 21, 2026).",
+ "status": "LIVE from Mon Dec 21, 2026 (owner decision Dec 21, 2026, 04:12 UTC: 'switch now'). Also valued as paper arm F.",
  "account": "robinhood-agentic-soula",
  "band": 0.1,
  "year_open_value": 10000,
