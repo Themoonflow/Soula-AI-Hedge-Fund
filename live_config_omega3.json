@@ -1,0 +1,6 @@
+{"name": "Omega 3 proposal for 2027: corrected engine, walk-forward selection (data through 2026-12-18), Omega 3 risk engine",
+ "params": {"sma": 150, "lb": "blend", "k": 3, "a_lev": 0.0, "vt": 0.4, "short": 0.0, "gov": true, "btc_cap": 0.3},
+ "risk_limits": "omega3",
+ "status": "PROPOSED - not active. live_config.json stays in force until the owner approves a switch.",
+ "account": "robinhood-agentic-soula",
+ "band": 0.10, "year_open_value": 10000, "peak_value": 10000}

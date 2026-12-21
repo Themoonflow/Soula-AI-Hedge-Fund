@@ -3,7 +3,10 @@ import sys, argparse
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np, pandas as pd
-from omega.core import load_panel, signals, simulate, CORE, RISK, UNIV
+from omega.core import load_panel, signals, simulate, CORE, RISK, UNIV, ALLOWED, cap_weight
+from omega.risk import apply_limits, LIMITS3
+from omega import control
+import tempfile, json
 
 def run(data):
     P = load_panel(data); W = signals(P, CORE); ok = 0
@@ -28,6 +31,39 @@ def run(data):
     o3 = simulate(P3, W, start='2019-01-02', end='2019-12-31', execution='close', log=True)
     ev = [e['event'] for e in o3['events']]; assert 'pre-stop' in ev or 'floor' in ev; ok += 1
     assert o3['weights'].iloc[-1]['CASH'] > 0.999; ok += 1
+    # --- Omega 3 ---
+    # 6. Bitcoin cap holds after normalisation (v2.x renormalised it back above the cap)
+    for p in (CORE, dict(CORE, k=3, a_lev=0.0, sma=150, lb='blend')):
+        Wp = signals(P, p); sleeve = Wp[UNIV].sum(axis=1)
+        share = (Wp['BTC-USD'] / sleeve.replace(0, np.nan)).fillna(0)
+        assert share.max() <= p['btc_cap'] + 1e-9, share.max()
+    ok += 1
+    iw = pd.DataFrame({'BTC-USD': [1.0, 0.6], 'SPY': [0.0, 0.4]}); c = cap_weight(iw, 'BTC-USD', 0.3)
+    assert np.allclose(c.values, [[0.3, 0.0], [0.3, 0.7]]); ok += 1      # lone pick: excess to cash; else to other picks
+    # 7. Bitcoin fill price: Monday's open is not Friday's close (weekend move lands before the fill)
+    mon = P['RO'].index[(P['RO'].index.dayofweek == 0) & (P['RO'].index > '2018-01-01')]
+    assert (P['RO'].loc[mon, 'BTC-USD'].abs() > 1e-9).mean() > 0.9; ok += 1
+    # 8. governor given as a per-date Series is applied only on those dates
+    gov = pd.Series(False, index=P['R'].index); gov.loc['2022'] = True
+    a1 = simulate(P, W, start='2021-01-04', end='2022-12-30', gov=gov, execution='open')['eq']
+    a0 = simulate(P, W, start='2021-01-04', end='2022-12-30', gov=False, execution='open')['eq']
+    assert np.allclose(a1.loc[:'2021-12-31'], a0.loc[:'2021-12-31']); ok += 1
+    # 9. risk engine only shrinks, caps positions and volatility, and leaves weights summing to 1
+    Wl, ev = apply_limits(W, P, LIMITS3, ALLOWED)
+    risky = [c for c in W.columns if c != 'CASH']
+    assert (Wl[risky] <= W[risky] + 1e-12).all().all() and np.allclose(Wl.sum(axis=1), 1); ok += 1
+    assert Wl[risky].max().max() <= LIMITS3['max_position'] + 1e-9; ok += 1
+    # 10. kill switch and hash-chained journal
+    with tempfile.TemporaryDirectory() as d:
+        assert control.halted(d) is None; control.set_halt('test', d); assert control.halted(d) == 'test'
+        control.resume(d); assert control.halted(d) is None
+        control.append({'kind': 'test', 'n': 1}, d); control.append({'kind': 'test', 'n': 2}, d)
+        assert control.verify(d) == 2
+        j = Path(d) / 'journal.jsonl'; lines = j.read_text().splitlines()
+        r = json.loads(lines[0]); r['n'] = 99; j.write_text(json.dumps(r, sort_keys=True) + '\n' + lines[1] + '\n')
+        try: control.verify(d); raise AssertionError('tampering not detected')
+        except ValueError: pass
+    ok += 1
     print(f'{ok} checks passed')
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--data', default='data'); run(ap.parse_args().data)
