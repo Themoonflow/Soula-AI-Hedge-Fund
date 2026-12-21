@@ -31,7 +31,7 @@ An outside review compared Soula with [virattt/ai-hedge-fund](https://github.com
 - **AI desk:** analysts give scored views with hashed prompts and responses; a public scorecard grades every analyst against SPY (`ai/`).
 - **2027 experiment:** six arms, with AI-vs-rules (D vs C) as the primary test ([`docs/experiment-2027.md`](docs/experiment-2027.md)).
 
-Since 2023 every version trails SPY, and without 2008 the long-run edge is small. Omega 3 is better protected, not higher returning. The owner approved Omega 3 for the live account from the first 2027 decision (Dec 31, 2026 close); December 2026 stays on v2.2 (`live_config.json` → `next`).
+Since 2023 every version trails SPY, and without 2008 the long-run edge is small. Omega 3 is better protected, not higher returning. The live account keeps the v2.2 settings until the owner approves a switch (`live_config_omega3.json` is the proposal).
 
 ## What v2.1 adds for reviewers
 

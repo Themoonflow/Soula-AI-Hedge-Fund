@@ -36,10 +36,6 @@ def main():
         sys.exit(f"STOP: config 'account' is {cfg.get('account')!r}. Soula only trades its own account and never a joint account.")
     if a.fetch: subprocess.run([sys.executable, str(ROOT / 'scripts' / 'fetch.py'), a.data] + TICKERS + AUX, check=True)
     P = load_panel(a.data); asof = P['R'].index[-1].date().isoformat()
-    nxt = cfg.get('next')   # scheduled switch, e.g. to Omega 3 from the first 2027 decision (owner decision, Dec 21, 2026)
-    if nxt and asof >= nxt['effective_from']:
-        print(f"Config switch: decision close {asof} is on/after {nxt['effective_from']}; using {nxt['config']}")
-        cfg = json.loads((ROOT / nxt['config']).read_text())
     lim = {'v2': LIMITS_V2, 'omega3': LIMITS3}[cfg.get('risk_limits', 'v2')]
     Wall, clamps = apply_limits(signals(P, cfg['params']).iloc[-300:], P, lim, ALLOWED)
     W = Wall.iloc[-1]; target = {k: float(v) for k, v in W.items() if v > 1e-4}
