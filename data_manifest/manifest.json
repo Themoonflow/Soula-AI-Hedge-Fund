@@ -340,6 +340,19 @@
     "adj"
    ],
    "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
+  },
+  {
+   "file": "_VIX.csv",
+   "sha256": "3ce4988de8b640a6460e3aecf9823592bbceff733d798ed801885e78fd3abdf2",
+   "rows": 9313,
+   "first": "1990-01-02",
+   "last": "2026-12-18",
+   "columns": [
+    "open",
+    "close",
+    "adj"
+   ],
+   "source": "https://query1.finance.yahoo.com/v8/finance/chart/<ticker>?period1=0&period2=9999999999&interval=1d&events=div,split"
   }
  ]
 }

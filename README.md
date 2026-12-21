@@ -16,29 +16,34 @@ Team Omega's eight roles and what each one does:
 
 ## What Omega 3 adds (Dec 21, 2026)
 
-An outside review compared Soula with [virattt/ai-hedge-fund](https://github.com/virattt/ai-hedge-fund). We verified its findings against our code, fixed three backtest defects, regenerated every result, and adopted Virattt's best safety engineering. Full write-up: [`docs/omega3.md`](docs/omega3.md).
+Omega 3 learns from the three leading open-source AI-fund projects and keeps Soula's rules as the control. Full write-up: [`docs/omega3.md`](docs/omega3.md).
 
-| Walk-forward 2004 to Dec 18, 2026 (hypothetical) | CAGR | Sharpe | Worst drop |
-| --- | ---: | ---: | ---: |
-| v2.2 as published | 14.91% | 0.78 | -40.8% |
-| Corrected v2.2 (three engine fixes) | 14.58% | 0.77 | -41.3% |
-| **Omega 3** (fixes + risk engine) | 13.22% | 0.74 | **-30.5%** |
-| SPY | 10.53% | 0.54 | -55.2% |
+| From | Omega 3 adopted |
+| --- | --- |
+| [FinRL-X](https://github.com/AI4Finance-Foundation/FinRL-Trading) | Selection → allocation → timing → risk pipeline; a market-regime timing layer (`omega/regime.py`) |
+| [virattt/ai-hedge-fund](https://github.com/virattt/ai-hedge-fund) | Shrink-only risk engine, kill switch, hash-chained journal, analyst scorecards (`omega/risk.py`, `omega/control.py`, `ai/`) |
+| [Vibe-Trading](https://github.com/HKUDS/Vibe-Trading) | Deflated Sharpe, block-bootstrap confidence intervals, frozen holdout (`omega/validate.py`) |
 
-- **Fixed:** the Bitcoin cap now holds; Bitcoin fills no longer receive the weekend's move; the walk-forward run applies each year's selected drawdown governor.
-- **Risk engine** (`omega/risk.py`): limits that only shrink exposure, 50% per-asset cap, 30% portfolio-volatility cap, every clamp logged; same code in backtest and live.
-- **Operations:** a kill switch, reconcile-before-ticket, and a hash-chained journal of every weekly run (`omega/control.py`).
-- **AI desk:** analysts give scored views with hashed prompts and responses; a public scorecard grades every analyst against SPY (`ai/`).
-- **2027 experiment:** six arms, with AI-vs-rules (D vs C) as the primary test ([`docs/experiment-2027.md`](docs/experiment-2027.md)).
+It also fixes three backtest defects an outside review found: the Bitcoin cap, Bitcoin fill prices, and the walk-forward governor.
 
-Since 2023 every version trails SPY, and without 2008 the long-run edge is small. Omega 3 is better protected, not higher returning. The owner chose to keep the v2.2 settings for the live account in 2027; Omega 3 runs on paper beside it (`live_config_omega3.json`).
+| Walk-forward 2004 to Dec 18, 2026 (hypothetical) | CAGR | Sharpe | Worst drop | Holdout 2019-26 (frozen settings) |
+| --- | ---: | ---: | ---: | ---: |
+| v2.2 as published | 14.91% | 0.78 | -40.8% | |
+| Corrected v2.2 (live rules) | 14.58% | 0.77 | -41.3% | 13.5% / -29.5% |
+| **Omega 3** | 14.00% | 0.76 | **-22.4%** | **17.9% / -20.0%** |
+| SPY | 10.53% | 0.54 | -55.2% | 16.1% / -33.7% |
+| QQQ | 14.47% | 0.65 | -53.4% | 21.1% / -35.1% |
+
+Neither Soula version beats SPY with statistical confidence (bootstrap), and neither beats QQQ. Omega 3's gain is protection: about half the worst drop. On FinRL-X's own window (2018 to Oct 2025) its published results are ahead of Omega 3 (22.3% against 15.4% a year), but they come from a hand-picked stock list. Virattt and Vibe-Trading publish no fund performance to compare.
+
+The live account stays on the v2.2 settings (owner's decision, Dec 21, 2026). Omega 3 runs on paper as arm F of the [2027 experiment](docs/experiment-2027.md).
 
 ## What v2.1 adds for reviewers
 
 | Requirement | Where |
 | --- | --- |
 | Independent reproducibility | `scripts/run_all.py` regenerates every output; `outputs/outputs_manifest.json` lists SHA-256 checksums of each output |
-| Historical data versions | `data_manifest/manifest.json`: SHA-256, rows and date range of all 26 input files (vintage 2026-12-21-v1, used for Omega 3). Raw files are not redistributed (Yahoo terms); `scripts/fetch.py` re-downloads them |
+| Historical data versions | `data_manifest/manifest.json`: SHA-256, rows and date range of all 27 input files (vintage 2026-12-21-v1, used for Omega 3). Raw files are not redistributed (Yahoo terms); `scripts/fetch.py` re-downloads them |
 | Consistent risk constraints | `omega/core.py` is the only implementation of signals, risk rules and simulation; the backtest and the live ticket (`omega/live.py`) both call it |
 | Realistic execution | Decide at the last close of each week; trade at the next session's open; per-asset spread/slippage costs; stress tests for delay, cost x2/x3 and rebalance phase |
 | Annual parameter selections | `outputs/wf_parameter_selections.csv` (each year chosen from prior data only, 320 variants) |
@@ -51,9 +56,9 @@ Since 2023 every version trails SPY, and without 2008 the long-run edge is small
 
 ```
 pip install -r requirements.txt
-python3 scripts/fetch.py data SPY QQQ IWM EFA EEM GLD TLT IEF SHY DBC BTC-USD TQQQ UPRO SH PSQ SQQQ XLK XLU XLE UUP SMH ^IRX ^TYX ^TNX ^FVX GC=F
+python3 scripts/fetch.py data SPY QQQ IWM EFA EEM GLD TLT IEF SHY DBC BTC-USD TQQQ UPRO SH PSQ SQQQ XLK XLU XLE UUP SMH ^IRX ^TYX ^TNX ^FVX GC=F ^VIX
 python3 scripts/run_all.py --data data      # warns if your data differs from the archived vintage
-python3 tests/test_core.py --data data      # 15 checks
+python3 tests/test_core.py --data data      # 17 checks
 ```
 
 With the archived vintage, outputs match `outputs/outputs_manifest.json`. A fresh download may differ slightly because Yahoo revises adjusted prices.
@@ -78,7 +83,7 @@ It checks the kill switch and the journal chain, rebuilds holdings from `ledger/
 
 ## Risk rules (identical in backtest and live)
 
-Alert at 15% below the running peak (logged, trading continues; no panic selling). No early pre-stop (removed Dec 20, 2026). Floor at 60% of the mandate year's opening value (the 40% maximum loss), checked at each close: liquidate at the next session to T-bills for the rest of the year. Because the exit happens at the next session, a fast gap can end below the floor. Soula trades only its own Robinhood account, never a joint account. TQQQ at most 30%; Bitcoin at most 30% of the rotation sleeve (enforced after normalisation since Omega 3); approved tickers only. Omega 3 configs add a 50% per-asset cap and a 30% portfolio-volatility cap.
+Alert at 15% below the running peak (logged, trading continues; no panic selling). No early pre-stop (removed Dec 20, 2026). Floor at 60% of the mandate year's opening value (the 40% maximum loss), checked at each close: liquidate at the next session to T-bills for the rest of the year. Because the exit happens at the next session, a fast gap can end below the floor. Soula trades only its own Robinhood account, never a joint account. TQQQ at most 30%; Bitcoin at most 30% of the rotation sleeve (enforced after normalisation since Omega 3); approved tickers only. The Omega 3 paper arm adds a 50% per-asset cap, a 30% portfolio-volatility cap and the regime overlay.
 
 ## License
 

@@ -6,6 +6,7 @@ import numpy as np, pandas as pd
 from omega.core import load_panel, signals, simulate, CORE, RISK, UNIV, ALLOWED, cap_weight
 from omega.risk import apply_limits, LIMITS3
 from omega import control
+from omega.regime import regime_caps, apply_regime
 import tempfile, json
 
 def run(data):
@@ -64,6 +65,12 @@ def run(data):
         try: control.verify(d); raise AssertionError('tampering not detected')
         except ValueError: pass
     ok += 1
+    # 11. regime overlay only shrinks the risky book, never below its cap, and is point-in-time
+    vix = pd.read_csv(Path(data) / '_VIX.csv', index_col=0, parse_dates=True)['close']
+    cap, extra = regime_caps(P, vix); Wr = apply_regime(W, cap)
+    assert (Wr[risky] <= W[risky] + 1e-12).all().all() and (Wr[risky].sum(axis=1) <= cap + 1e-9).all(); ok += 1
+    cap2, _ = regime_caps({**P, 'R': R2}, vix.where(vix.index <= cut, vix * 3))
+    assert np.allclose(cap.loc[:cut].values, cap2.loc[:cut].values); ok += 1
     print(f'{ok} checks passed')
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('--data', default='data'); run(ap.parse_args().data)

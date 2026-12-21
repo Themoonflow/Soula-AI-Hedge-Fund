@@ -1,7 +1,9 @@
 Soula
 Copyright (c) 2026 Sunny. All rights reserved unless a licence file says otherwise.
 
-Omega 3's risk engine (omega/risk.py), kill switch and hash-chained journal (omega/control.py), and the AI
+Omega 3 learns from three open-source projects. It adapts their designs; it does not copy their code.
+
+1. virattt/ai-hedge-fund (MIT). Omega 3's risk engine (omega/risk.py), kill switch and hash-chained journal (omega/control.py), and the AI
 analyst desk and scorecard (ai/analysts.py, ai/scorecard.py) adapt design ideas from virattt/ai-hedge-fund
 (https://github.com/virattt/ai-hedge-fund, revision 4b9a91e), which is distributed under the MIT License:
 
@@ -22,3 +24,13 @@ analyst desk and scorecard (ai/analysts.py, ai/scorecard.py) adapt design ideas 
   THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
   DEALINGS IN THE SOFTWARE.
+
+2. FinRL-X, AI4Finance-Foundation/FinRL-Trading (https://github.com/AI4Finance-Foundation/FinRL-Trading, revision
+   4409abe), Apache License 2.0. Omega 3's market-regime overlay (omega/regime.py) follows the design and default
+   thresholds of its adaptive_rotation market_regime module and AdaptiveRotationConf_v1.2.2.yaml, and the
+   selection -> allocation -> timing -> risk weight pipeline described in arXiv:2603.21330.
+
+3. Vibe-Trading, HKUDS/Vibe-Trading (https://github.com/HKUDS/Vibe-Trading, revision 098840e), MIT License,
+   Copyright (c) 2026 Vibe-Trading Contributors. Omega 3's validation suite (omega/validate.py: deflated Sharpe,
+   block-bootstrap confidence intervals, train-select-freeze-test holdout) follows the methods of its quantlib
+   multipletesting and backtest validation modules.

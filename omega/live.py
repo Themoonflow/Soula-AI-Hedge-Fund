@@ -12,6 +12,7 @@ import pandas as pd
 from omega.core import load_panel, signals, RISK, ALLOWED, TICKERS, AUX
 from omega.risk import apply_limits, LIMITS3, LIMITS_V2
 from omega.control import halted
+from omega.regime import regime_caps, apply_regime
 ROOT = Path(__file__).resolve().parents[1]
 CASH_LIKE = {'CASH', 'SGOV', 'BIL'}
 FORBIDDEN_ACCOUNT_WORDS = ('joint',)   # owner rule: never touch the joint account
@@ -37,7 +38,11 @@ def main():
     if a.fetch: subprocess.run([sys.executable, str(ROOT / 'scripts' / 'fetch.py'), a.data] + TICKERS + AUX, check=True)
     P = load_panel(a.data); asof = P['R'].index[-1].date().isoformat()
     lim = {'v2': LIMITS_V2, 'omega3': LIMITS3}[cfg.get('risk_limits', 'v2')]
-    Wall, clamps = apply_limits(signals(P, cfg['params']).iloc[-300:], P, lim, ALLOWED)
+    Wraw = signals(P, cfg['params'])
+    if cfg.get('regime'):   # Omega 3 timing layer (FinRL-X style); needs ^VIX in the data folder
+        vix = pd.read_csv(Path(a.data) / '_VIX.csv', index_col=0, parse_dates=True)['close']
+        Wraw = apply_regime(Wraw, regime_caps(P, vix)[0])
+    Wall, clamps = apply_limits(Wraw.iloc[-300:], P, lim, ALLOWED)
     W = Wall.iloc[-1]; target = {k: float(v) for k, v in W.items() if v > 1e-4}
     clamps = clamps[clamps.date == asof]
     assert target.get('TQQQ', 0) <= RISK['max_tqqq'] + 1e-9, 'risk check failed: TQQQ cap'

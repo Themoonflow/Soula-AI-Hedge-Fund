@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT))
 from omega.core import load_panel, signals, simulate, CORE, TICKERS, AUX, ALLOWED
 from omega.risk import apply_limits, LIMITS3, LIMITS_V2
+from omega.regime import regime_caps, apply_regime
 from omega import control
 
 LEDGER = ROOT / 'ledger'
@@ -56,9 +57,13 @@ def paper_arms(data, cfg, start):
     for n, t in [('A_SPY', 'SPY'), ('B_QQQ', 'QQQ')]:
         r = P['R'][t].loc[start:].fillna(0); out[n] = round(cap * float((1 + r).prod()), 2)
     o3 = json.loads((ROOT / 'live_config_omega3.json').read_text())
-    for n, p, lim in [('C_rules_corrected', cfg['params'], LIMITS_V2), ('F_omega3', o3['params'], LIMITS3), ('core_fixed', CORE, LIMITS_V2)]:
-        W, _ = apply_limits(signals(P, p), P, lim, ALLOWED)
-        o = simulate(P, W, start=start, capital=cap, gov=p.get('gov', False), execution='open', reb='W', delay=1, risk=True)
+    vix = pd.read_csv(Path(data) / '_VIX.csv', index_col=0, parse_dates=True)['close']; reg = regime_caps(P, vix)
+    for n, p, lim, rg in [('C_rules_corrected', cfg['params'], LIMITS_V2, False), ('F_omega3', o3['params'], LIMITS3, o3.get('regime', False)),
+                          ('core_fixed', CORE, LIMITS_V2, False)]:
+        W = signals(P, p); W = apply_regime(W, reg[0]) if rg else W
+        W, _ = apply_limits(W, P, lim, ALLOWED)
+        o = simulate(P, W, start=start, capital=cap, gov=p.get('gov', False), execution='open', reb='W', delay=1, risk=True,
+                     extra_decide=reg[1] if rg else None)
         out[n] = round(float(o['eq'].iloc[-1]), 2)
     return asof, out
 

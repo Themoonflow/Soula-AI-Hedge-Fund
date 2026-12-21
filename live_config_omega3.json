@@ -1,13 +1,13 @@
 {
- "name": "Omega 3 proposal for 2027: corrected engine, walk-forward selection (data through 2026-12-18), Omega 3 risk engine",
+ "name": "Omega 3 (paper arm F): corrected engine + risk engine + regime overlay, walk-forward selection with data through 2026-12-18",
  "params": {
-  "sma": 150,
+  "sma": 200,
   "lb": "blend",
-  "k": 3,
-  "a_lev": 0.0,
-  "vt": 0.4,
+  "k": 2,
+  "a_lev": 0.3,
+  "vt": 0.6,
   "short": 0.0,
-  "gov": true,
+  "gov": false,
   "btc_cap": 0.3
  },
  "risk_limits": "omega3",
@@ -15,5 +15,6 @@
  "account": "robinhood-agentic-soula",
  "band": 0.1,
  "year_open_value": 10000,
- "peak_value": 10000
+ "peak_value": 10000,
+ "regime": true
 }

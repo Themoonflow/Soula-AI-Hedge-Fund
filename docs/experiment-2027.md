@@ -10,8 +10,8 @@ Six portfolios, each starting from the same capital on the same first session, v
 | B | QQQ | Can it beat tech-heavy investing? | paper arm `B_QQQ` |
 | C | Omega rules, corrected engine, v2.2 limits | Do the rules earn excess return? | paper arm `C_rules_corrected` |
 | D | Arm C + AI exclusions | **Does AI add value to the same rules?** | `ai/ablation.py` (rules vs rules + logged AI exclusions) |
-| E | An external AI stock-picking fund (e.g. Virattt's example mandate) | Can AI stock selection earn excess return? | Recorded by hand in `ledger/external_arms.csv` from that project's own paper run. Optional: it needs a paid fundamentals data feed. |
-| F | Omega 3 (corrected engine + risk engine) | Do the extra safeguards improve risk-adjusted return? | paper arm `F_omega3` |
+| E | An external AI fund (e.g. Virattt's example mandate or FinRL-X's paper ensemble) | Can AI stock selection earn excess return? | Recorded by hand in `ledger/external_arms.csv` from that project's own paper run. Optional: it needs a paid fundamentals data feed. |
+| F | Omega 3 (corrected engine + risk engine + regime overlay) | Do the extra safeguards improve risk-adjusted return? | paper arm `F_omega3` |
 
 **The primary test is D versus C.** It measures, in dollars after the AI bill, what AI adds to an otherwise identical strategy.
 

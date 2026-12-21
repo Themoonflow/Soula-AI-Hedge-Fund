@@ -4,7 +4,7 @@ import numpy as np, pandas as pd
 from pathlib import Path
 
 TICKERS = ['SPY','QQQ','IWM','EFA','EEM','GLD','TLT','IEF','SHY','DBC','BTC-USD','TQQQ','UPRO','SH','PSQ','SQQQ','XLK','XLU','XLE','UUP','SMH']
-AUX = ['^IRX','^TYX','^TNX','^FVX','GC=F']
+AUX = ['^IRX','^TYX','^TNX','^FVX','GC=F','^VIX']   # ^VIX: Omega 3 regime overlay
 UNIV = ['SPY','QQQ','IWM','EFA','EEM','GLD','TLT','IEF','DBC','BTC-USD','XLU','XLE']
 CRYPTO = {'BTC-USD'}
 COST = {'BTC-USD':0.0050,'TQQQ':0.0005,'UPRO':0.0005,'SQQQ':0.0005,'SH':0.0004,'PSQ':0.0004,'DBC':0.0005,'EEM':0.0003,'UUP':0.0004,'CASH':0.0}
@@ -101,7 +101,7 @@ def signals(panel, p):
 def cost_of(a): return COST.get(a, DEFAULT_COST)
 
 def simulate(panel, W, start='2000-01-03', end=None, capital=10000.0, reb='W', band=0.10, execution='close',
-             risk=True, gov=False, cost_mult=1.0, delay=1, log=False):
+             risk=True, gov=False, cost_mult=1.0, delay=1, log=False, extra_decide=None):
     """reb='W': decide at the last close of each week (normally Friday); an int N = every N sessions.
     execution='close': decide at close t, trade at close t+delay. 'open': trade at the open of t+delay.
     Risk rules (mandate year = calendar year): pre-stop at 70% and floor at 60% of the year's opening value,
@@ -120,6 +120,8 @@ def simulate(panel, W, start='2000-01-03', end=None, capital=10000.0, reb='W', b
     wk = idx.to_series().dt.isocalendar()
     wkkey = (wk['year'] * 100 + wk['week']).values
     decide = np.r_[wkkey[1:] != wkkey[:-1], True] if reb == 'W' else (np.arange(n) % reb == 0)   # last session of each week
+    if extra_decide is not None:   # Omega 3 regime overlay: fast risk-off can add mid-week decisions
+        decide = decide | extra_decide.reindex(idx).fillna(False).astype(bool).values
     e = capital; peak = capital; ybase = capital; stopped = False; pend_stop = False; mult = 1.0
     tc = 0.0; turn = 0.0; trades = []; vals = []; wts = []; alert_on = False; events = []
     def trade(t, when, reason, i):
