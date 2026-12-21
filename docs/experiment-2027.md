@@ -12,6 +12,7 @@ Six portfolios, each starting from the same capital on the same first session, v
 | D | Arm C + AI exclusions | **Does AI add value to the same rules?** | `ai/ablation.py` (rules vs rules + logged AI exclusions) |
 | E | An external AI fund (e.g. Virattt's example mandate or FinRL-X's paper ensemble) | Can AI stock selection earn excess return? | Recorded by hand in `ledger/external_arms.csv` from that project's own paper run. Optional: it needs a paid fundamentals data feed. |
 | F | Omega 3 (corrected engine + risk engine + regime overlay) | Do the extra safeguards improve risk-adjusted return? | paper arm `F_omega3` |
+| G | Omega 4 (Omega 3 + bull-market Nasdaq core), paper only | Does a trend-gated QQQ core add bull-market upside? | `scripts/paper_omega4.py`, from $10,000 on Dec 21, 2026; rules in `docs/omega4-preregistration.md` |
 
 **The primary test is D versus C.** It measures, in dollars after the AI bill, what AI adds to an otherwise identical strategy.
 
